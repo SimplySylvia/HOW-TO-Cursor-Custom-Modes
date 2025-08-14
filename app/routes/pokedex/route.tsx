@@ -1,12 +1,13 @@
-import { useLoaderData, useSearchParams } from "@remix-run/react";
 import type { LoaderFunctionArgs, TypedResponse } from "@remix-run/node";
-import { apiJson, type ApiResponse } from "~/formatters";
+import { useLoaderData, useSearchParams } from "@remix-run/react";
+import { useEffect, useState } from "react";
+import Card from "~/components/library/Card";
 import { Pokemon } from "~/db/models";
 import { type Pokemon as PokemonType } from "~/db/models/Pokemon";
-import { useEffect, useState } from "react";
+import { apiJson, type ApiResponse } from "~/formatters";
 import { useDebounce } from "~/hooks";
 
-export async function loader({ request }: LoaderFunctionArgs): Promise<TypedResponse<ApiResponse<PokemonType>>> {
+export async function loader({ request }: LoaderFunctionArgs): Promise<TypedResponse<ApiResponse<PokemonType[]>>> {
   const url = new URL(request.url);
   const search = url.searchParams.get("search") || "";
 
@@ -52,11 +53,9 @@ export default function Page() {
         />
       </div>
       {pokemon && (
-        <ul className="list-disc list-inside">
+        <ul>
           {pokemon.data.map((pokemon, index) => (
-            <li className="text-lg" key={`${pokemon}-${index}`}>
-              {pokemon}
-            </li>
+             <Card pokemon={pokemon} key={`${pokemon.name}-${index}`} />
           ))}
         </ul>
       )}

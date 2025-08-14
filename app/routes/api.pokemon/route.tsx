@@ -1,8 +1,8 @@
 import type { ActionFunctionArgs, TypedResponse } from "@remix-run/node";
 import { redirect } from "@remix-run/node";
-import { apiError, ApiErrorResponse, apiJson, type ApiResponse } from "~/formatters";
 import { Pokemon } from "~/db/models";
 import { type Pokemon as PokemonType } from "~/db/models/Pokemon";
+import { apiError, ApiErrorResponse, apiJson, type ApiResponse } from "~/formatters";
 
 
 // Because we do not have a default export, this is treated as a resouce route
@@ -21,7 +21,7 @@ import { type Pokemon as PokemonType } from "~/db/models/Pokemon";
  * @param request - The request object containing the form data.
  * @returns A TypedResponse<ApiResponse<Pokemon>> containing the list of mock Pokemon names.
  */
-export async function loader(): Promise<TypedResponse<ApiResponse<PokemonType>>> {
+export async function loader(): Promise<TypedResponse<ApiResponse<PokemonType[]>>> {
   return apiJson(await Pokemon.findAll());
 }
 
@@ -38,17 +38,19 @@ export async function loader(): Promise<TypedResponse<ApiResponse<PokemonType>>>
  */
 export async function action({ request }: ActionFunctionArgs): Promise<TypedResponse<ApiErrorResponse> | Response> {
   const formData = await request.formData();
-  const newPokemon = formData.get("pokemon");  
+  const newPokemonName = formData.get("pokemon") as string;  
+  const newPokemonImage = formData.get("image") as string;
+  const newPokemonType = formData.get("type") as string;
 
-  if (!newPokemon) {
+  if (!newPokemonName || !newPokemonImage || !newPokemonType) {
     return apiError("Pokemon is required", 400);
   }
 
-  if (await Pokemon.exists(newPokemon as string)) {
+  if (await Pokemon.exists({ name: newPokemonName, image: newPokemonImage, type: newPokemonType })) {
     return apiError("Pokemon already exists", 400);
   }
 
-  await Pokemon.create(newPokemon as string);
+  await Pokemon.create({ name: newPokemonName, image: newPokemonImage, type: newPokemonType });
 
   return redirect("/api/pokemon");
  }
