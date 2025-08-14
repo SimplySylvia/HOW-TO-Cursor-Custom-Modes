@@ -123,18 +123,11 @@ Describe the narrative of the project from the perspective of the user. For exam
 ### 8.4. Potential challenges
    - Bullet list of potential challenges.
 ## 9. Milestones & sequencing
-### 9.1. Project estimate
-   - Bullet list of project estimate. i.e. "Medium: 2-4 weeks", eg:
-   - {Small|Medium|Large}: {time_estimate}
-### 9.2. Team size & composition
-   - Bullet list of team size and composition. eg:
-   - Medium Team: 1-3 total people
-     - Product manager, 1-2 engineers, 1 designer, 1 QA specialist
-### 9.3. Suggested phases
+### 9.1. Suggested phases
    - Bullet list of suggested phases in the following format:
-   - **{Phase 1}**: {description_of_phase_1} ({time_estimate})
+   - **{Phase 1}**: {description_of_phase_1} 
      - {key_deliverables}
-   - **{Phase 2}**: {description_of_phase_2} ({time_estimate})
+   - **{Phase 2}**: {description_of_phase_2} 
      - {key_deliverables}
    - Example:
    - **Phase 1:**: Develop core blogging functionality and user authentication (2 weeks)

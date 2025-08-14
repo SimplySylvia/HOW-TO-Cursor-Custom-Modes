@@ -128,3 +128,5 @@ Please generate a structured checklist in Markdown format with the following str
 
 [Continue with remaining sections...]
 ```
+
+Always ensure to validate dependencies for the tasks and validate documentation for the dependencies using context7.
